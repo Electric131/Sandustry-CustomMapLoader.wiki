@@ -1,5 +1,3 @@
-# THIS PAGE IS WIP
-
 ## Map is not showing up in select map drop down
 
 This likely means the map was not placed in the right location and is not being picked up by the mod. Verify the location you installed the map and try again.
