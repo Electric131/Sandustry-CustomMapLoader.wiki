@@ -1,15 +1,16 @@
-This guide covers what you'll need to know in order to make a map, up to date as of v1.1.1.
+# Making a Map
 
-# THIS PAGE IS WIP
+This guide covers what you'll need to know in order to make a map, up to date as of v1.1.4.
 
 ## What is a map?
 
 A map in the context of this mod is a folder containing the pngs the game needs, as well as an optional meta.json file. You can find a template map to work off [here](https://github.com/Electric131/Sandustry-CustomMapLoader/releases/latest/download/template.zip) and you can check out [this section]() to see what each file does.
 
-## Basic Map Guidelines
-
-
 ## Map PNGs
+### General Knowledge
+
+All images, aside from the fog image, must match the dimensions as `map_blueprint_playtest.png`.
+
 ### map_blueprint_playtest.png
 
 This is the main image the game uses. It determines what the world will look like through the use of color-coded pixels.
@@ -24,3 +25,89 @@ The game seems to accept this image even if it's not 4x the width and height of 
 
 ### map_blueprint_lights.png
 
+One of the simpler files, each pixel represents the color of a light.
+
+### map_blueprint_sensors.png
+
+This file is also very simple, it consists of only two pixels dictating where to spawn the artifacts. The artifact colors are 0xff0000 and 0xffff00 for artifacts 1 and 2 respectively.
+
+### map_blueprint_playtest_authorization.png
+
+This image determines the regions that the player's actions are limited. The colors include 0xff0000, 0xffff00, and 0xffffff. Each color gets less restrictive, with the first (red) blocking `Jetpack, Grabbing, Building, and Flamethrower`, the second (yellow) blocking `Building, Grabbing, and Flamethrower`, and the third one (white) is the least restrictive and only blocks building.
+
+## meta.json
+
+`meta.json` is a custom file created specifically for the map loader. Unlike every other file, which simply override the original files, meta.json is not used by the base game and it's data is only important to the map loader.
+
+The meta.json allows you to override values such as the player's spawn location or the unstuck teleport location.
+
+As the name would imply, meta.json is in a JSON structure. meta.json is ***NOT*** a required file and if not present will use the default values. Similarly, if any top level properties of the meta.json are missing, the default values will be used.
+
+Here's an example format of a *modified* meta.json file:
+
+```json
+{
+	"spawn": {
+		"x": 488,
+		"y": 300
+	},
+	"unstuck": {
+		"x": 488,
+		"y": 615
+	},
+	"introSequence": {
+		"1500": "boostup",
+		"3800": "endboost",
+		"4000": "end"
+	}
+}
+```
+
+### Properties
+
+#### spawn
+
+The spawn override has two properties, x and y. If the spawn override is present, both the x and y must be supplied.
+
+Example:
+```json
+"spawn": {
+	"x": 488,
+	"y": 300
+}
+```
+
+
+#### unstuck
+
+The unstuck override has two properties, x and y. If the unstuck override is present, both the x and y must be supplied.
+
+Example:
+```json
+"unstuck": {
+	"x": 488,
+	"y": 615
+}
+```
+
+
+#### introSequence
+
+The introSequence override allows you to change the landing sequence when starting a new save. The sequence is a dictionary (key-value pair) where the keys are the time, in milliseconds, of the event and the value is the event/action itself.
+
+The introSequence has a max time of 8 seconds, after which the sequence will automatically be ended.
+
+The valid actions include the following:
+- boostup : Sets the players boost to go up
+- boostslow : Sets the players boost to slowly descend
+- endboost : Disables the players boost
+- end : Ends the intro sequence and proceeds to the tutorial
+
+Example:
+```json
+"introSequence": {
+	"1500": "boostup",
+	"3800": "endboost",
+	"4000": "end"
+}
+```
