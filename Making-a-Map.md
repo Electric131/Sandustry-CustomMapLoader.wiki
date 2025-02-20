@@ -11,6 +11,8 @@ A map in the context of this mod is a folder containing the pngs the game needs,
 
 All images, aside from the fog image, must match the dimensions as `map_blueprint_playtest.png`.
 
+It is also **very important** that every image has no anti-aliasing as this will break the singular pixel and specific color nature of the map images. The only exception to this would be the fog image, as this uses the opacity of the pixels.
+
 ### map_blueprint_playtest.png
 
 This is the main image the game uses. It determines what the world will look like through the use of color-coded pixels.
@@ -26,6 +28,8 @@ Along with the basic terrain, you also need to place a single red (0xff0000) pix
 This image controls the fog layer the player sees when above ground. This image tends to be 4x the width and height of the map to give it more detail, and it should fade out near the surface. The image must be black with opacity, where the opacity will allow the image to fade out (check out the example if you want a reference).
 
 The game seems to accept this image even if it's not 4x the width and height of the map, and has been tested down to the same size as the map. *This is the lowest size I would recommend going.*
+
+I have not tested it, but I would recommend only scaling the fog image by a whole number (ie. 4x, 3x, 2x, or 1x). 
 
 ### map_blueprint_lights.png
 
