@@ -31,11 +31,11 @@ The game seems to accept this image even if it's not 4x the width and height of 
 
 I have not tested it, but I would recommend only scaling the fog image by a whole number (ie. 4x, 3x, 2x, or 1x). 
 
-### map_blueprint_lights.png
+### map_blueprint_playtest_lights.png
 
 One of the simpler files, each pixel represents the color of a light.
 
-### map_blueprint_sensors.png
+### map_blueprint_playtest_sensors.png
 
 This file is also very simple, it consists of only two pixels dictating where to spawn the artifacts. The artifact colors are 0xff0000 and 0xffff00 for artifacts 1 and 2 respectively.
 
