@@ -17,6 +17,10 @@ This is the main image the game uses. It determines what the world will look lik
 
 This image can be scaled to any size, however it **must** remain a square. The map will fail to load if it is not a square. The official limit is 3x width and height (3840x3840) however you *technically* can go past this, but it may not load for some people and can result in not being able to see above ground. If your map exceeds this 3x limit, players will be notified and warned of this potential instability.
 
+* Colors list coming soon *
+
+Along with the basic terrain, you also need to place a single red (0xff0000) pixel for the starting collectors. ***It is very important this pixel is aligned to the tile grid, the easiest way to check this is to make sure the pixel x and y are multiples of 4***
+
 ### fog_playtest.png
 
 This image controls the fog layer the player sees when above ground. This image tends to be 4x the width and height of the map to give it more detail, and it should fade out near the surface. The image must be black with opacity, where the opacity will allow the image to fade out (check out the example if you want a reference).
