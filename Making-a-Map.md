@@ -11,13 +11,15 @@ A map in the context of this mod is a folder containing the pngs the game needs,
 
 All images, aside from the fog image, must match the dimensions as `map_blueprint_playtest.png`.
 
+The default/base map (known as a 1x map) is 1280 x 1280 pixels.
+
 It is also **very important** that every image has no anti-aliasing as this will break the singular pixel and specific color nature of the map images. The only exception to this would be the fog image, as this uses the opacity of the pixels.
 
 ### map_blueprint_playtest.png
 
 This is the main image the game uses. It determines what the world will look like through the use of color-coded pixels.
 
-This image can be scaled to any size, however it **must** remain a square. The map will fail to load if it is not a square. The official limit is 3x width and height (3840x3840) however you *technically* can go past this, but it may not load for some people and can result in not being able to see above ground. If your map exceeds this 3x limit, players will be notified and warned of this potential instability.
+This image can be scaled to any size, however it **must** remain a square. The map will fail to load if it is not a square. The official limit is 3x width and height (3840x3840). Although you can *technically* go past this limit, it may not load for some people and can result in not being able to see above ground. If your map exceeds this 3x limit, players will be notified and warned of this potential instability.
 
 * Colors list coming soon *
 
@@ -27,7 +29,7 @@ Along with the basic terrain, you also need to place a single red (0xff0000) pix
 
 This image controls the fog layer the player sees when above ground. This image tends to be 4x the width and height of the map to give it more detail, and it should fade out near the surface. The image must be black with opacity, where the opacity will allow the image to fade out (check out the example if you want a reference).
 
-The game seems to accept this image even if it's not 4x the width and height of the map, and has been tested down to the same size as the map. *This is the lowest size I would recommend going.*
+The game seems to accept this image even if it's not 4x the width and height of the map, and has been tested down to the same size as the map. *This is the lowest size I would recommend going.* (e.g. if your custom map is 2560 x 2560, the fog at 4x should be 10240 x 10240)
 
 I have not tested it, but I would recommend only scaling the fog image by a whole number (ie. 4x, 3x, 2x, or 1x). 
 
