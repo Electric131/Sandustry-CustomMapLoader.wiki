@@ -4,34 +4,34 @@ This guide covers what you'll need to know in order to make a map, up to date as
 
 ## What is a map?
 
-A map in the context of this mod is a folder containing the pngs the game needs, as well as an optional meta.json file. You can find a template map to work off [here](https://github.com/Electric131/Sandustry-CustomMapLoader/releases/latest/download/template.zip) and you can check out [this section](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Making-a-Map#map-pngs) to see what each file does.
+A map, in the context of this mod, is a folder containing the pngs the game needs, as well as an optional meta.json file. You can find a template map to work off [here](https://github.com/Electric131/Sandustry-CustomMapLoader/releases/latest/download/template.zip) and you can check out [this section](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Making-a-Map#map-pngs) to see what each file does.
 
 ## Map PNGs
 ### General Knowledge
 
-All images, aside from the fog image, must match the dimensions as `map_blueprint_playtest.png`.
+All images, aside from the fog image, must match the dimensions of `map_blueprint_playtest.png` otherwise the game will not load the map.
 
 The default/base map (known as a 1x map) is 1280 x 1280 pixels.
 
-It is also **very important** that every image has no anti-aliasing as this will break the singular pixel and specific color nature of the map images. The only exception to this would be the fog image, as this uses the opacity of the pixels.
+It is also **very important** that every image has no anti-aliasing as this will break the singular pixel and specific color nature of the map images. The only exception to this would be the fog image, as it uses the opacity of the pixels to create a fade in/out effect.
 
 ### map_blueprint_playtest.png
 
 This is the main image the game uses. It determines what the world will look like through the use of color-coded pixels.
 
-This image can be scaled to any size, however it **must** remain a square. The map will fail to load if it is not a square. The official limit is 3x width and height (3840x3840). Although you can *technically* go past this limit, it may not load for some people and can result in not being able to see above ground. If your map exceeds this 3x limit, players will be notified and warned of this potential instability.
+This image can be scaled to any size, however it **must** remain a square. The custom map will fail to load if it is not a square. The official custom map size limit is 3x the width and height of the base map (3840x3840). Although the game will *technically* allow you to go past this limit, it may not load for some people and can result in not being able to see above ground. If your map exceeds this 3x size limit, users will be notified and warned of this potential instability before loading a save with the map.
 
 * Colors list coming soon *
 
-Along with the basic terrain, you also need to place a single red (0xff0000) pixel for the starting collectors. ***It is very important this pixel is aligned to the tile grid, the easiest way to check this is to make sure the pixel x and y are multiples of 4***
+Along with the basic terrain, you also need to place a single red (0xff0000) pixel for the starting collector box. ***It is very important this pixel is aligned to the tile grid otherwise it will not work, the easiest way to check this is to make sure the pixel x and y are multiples of 4.***
 
 ### fog_playtest.png
 
-This image controls the fog layer the player sees when above ground. This image tends to be 4x the width and height of the map to give it more detail, and it should fade out near the surface. The image must be black with opacity, where the opacity will allow the image to fade out (check out the example if you want a reference).
+This image controls the fog layer the player sees when above ground. This image tends to be 4x the width and height of the map to give it more detail, and it should fade out near the surface. The image must be black with opacity, where the opacity allows the image to fade out (check out the example map if you need a reference).
 
 The game seems to accept this image even if it's not 4x the width and height of the map, and has been tested down to the same size as the map. *This is the lowest size I would recommend going.* (e.g. if your custom map is 2560 x 2560, the fog at 4x should be 10240 x 10240)
 
-I have not tested it, but I would recommend only scaling the fog image by a whole number (ie. 4x, 3x, 2x, or 1x). 
+I have not tested it, but I would recommend only scaling the fog image by whole numbers (ie. 4x, 3x, 2x, or 1x). 
 
 ### map_blueprint_playtest_lights.png
 
@@ -44,6 +44,8 @@ This file is also very simple, it consists of only two pixels dictating where to
 ### map_blueprint_playtest_authorization.png
 
 This image determines the regions that the player's actions are limited. The colors include 0xff0000, 0xffff00, and 0xffffff. Each color gets less restrictive, with the first (red) blocking `Jetpack, Grabbing, Building, and Flamethrower`, the second (yellow) blocking `Building, Grabbing, and Flamethrower`, and the third one (white) is the least restrictive and only blocks building.
+
+These colors can be painted in any shape and when the player enters the region the corresponding restrictions will be applied.
 
 ## meta.json
 
