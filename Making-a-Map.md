@@ -13,6 +13,8 @@ All images, aside from the fog image, must match the dimensions of `map_blueprin
 
 The default/base map (known as a 1x map) is 1280 x 1280 pixels.
 
+All images must be squares otherwise the game will not load them.
+
 It is also **very important** that every image has no anti-aliasing as this will break the singular pixel and specific color nature of the map images. The only exception to this would be the fog image, as it uses the opacity of the pixels to create a fade in/out effect.
 
 ### map_blueprint_playtest.png
