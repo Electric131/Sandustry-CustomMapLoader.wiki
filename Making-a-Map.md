@@ -189,3 +189,7 @@ Example:
 Manual Method: Fly around then run `gameInstance.state.store.player.y` in the console.
 
 Math Method (Using only the map image): Find the pixel y in your map image, then calculate: `([pixel y]) * 4) - 30` (Note this formula gives the y of the player if they are **standing** on this pixel)
+
+### Creating the fog in fog_playtest.png
+
+To avoid doing work by hand, you can look into my other project [Sandustry Light Spreader](https://github.com/Electric131/Sandustry-LightSpreader) which generates the fog texture from map_blueprint_playtest.png.
