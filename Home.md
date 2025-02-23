@@ -11,4 +11,4 @@ If you experience any issues installing maps, check [this FAQ](https://github.co
 If you want to make a map, you can follow [this guide](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Making-a-Map) to learn what each file does.
 
 ## Mod API
-If you're developing a mod that needs to access data through this mod, you can check [the Mod API]https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Mod-API-(For-other-MOD-developers)).
+If you're developing a mod that needs to access data through this mod, you can check [the Mod API](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Mod-API-(For-other-MOD-developers)).
