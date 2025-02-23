@@ -1,6 +1,6 @@
 # Making a Map
 
-This guide covers what you'll need to know in order to make a map, up to date as of v1.2.1.
+This guide covers what you'll need to know in order to make a map, up to date as of v2.0.0.
 
 ## What is a map?
 
@@ -9,7 +9,9 @@ A map, in the context of this mod, is a folder containing the pngs the game need
 ## Map PNGs
 ### General Knowledge
 
-All images, aside from the fog image, must match the dimensions of `map_blueprint_playtest.png` otherwise the game will not load the map.
+All images, must match the dimensions of `map_blueprint_playtest.png` otherwise the game will not load the map.
+
+Maps must have a background of bedrock or other material to prevent moving particles from touching the map border otherwise the game physics will break.
 
 The default/base map (known as a 1x map) is 1280 x 1280 pixels.
 
@@ -55,15 +57,16 @@ These colors can be painted in any shape and when the player enters the region t
 
 The meta.json allows you to override values such as the player's spawn location or the unstuck teleport location.
 
-As the name would imply, meta.json is in a JSON structure. meta.json is ***NOT*** a required file and if not present will use the default values. Similarly, if any top level properties of the meta.json are missing, the default values will be used.
+As the name would imply, meta.json is in a JSON structure. meta.json is ***NOT*** a required file and if not present will use the default values. Similarly, if any properties of the meta.json are missing, the default values will be used instead. This allows you to only modify certain properties such as only changing the player spawn x but not the y.
+
+*Note that some properties may require all properties to be specified if provided, and will not use defaults if any of their properties is provided. (ie. if you provide one property, you must provide them all)*
 
 Here's an example format of a *modified* meta.json file:
 
 ```json
 {
 	"spawn": {
-		"x": 488,
-		"y": 300
+		"x": 488
 	},
 	"unstuck": {
 		"x": 488,
@@ -73,15 +76,20 @@ Here's an example format of a *modified* meta.json file:
 		"1500": "boostup",
 		"3800": "endboost",
 		"4000": "end"
-	}
+	},
+	"parallaxOffset": 100
 }
 ```
+
+### Useful Tips
+
+All properties of the meta.json are loaded when a map is loaded, but after that they can be changed during runtime. Most properties values are read in realtime and you can view the effects in game by running `globalThis.CML_mapData.meta.[property] = [value]` and see the effects. (ex. `globalThis.CML_mapData.meta.parallaxOffset = 100` and you should see the parallax background shift up.
 
 ### Properties
 
 #### spawn
 
-The spawn override has two properties, x and y. If the spawn override is present, both the x and y must be supplied.
+The spawn override has two properties, x and y. This modifies where the player is spawned at the beginning of the intro sequence.
 
 Example:
 ```json
@@ -94,7 +102,7 @@ Example:
 
 #### unstuck
 
-The unstuck override has two properties, x and y. If the unstuck override is present, both the x and y must be supplied.
+The unstuck override has two properties, x and y. This modifies where the player is teleported when clicking the unstuck button.
 
 Example:
 ```json
@@ -111,6 +119,8 @@ The introSequence override allows you to change the landing sequence when starti
 
 The introSequence has a max time of 8 seconds, after which the sequence will automatically be ended.
 
+***Requires entire table to be specified and will not use the defaults if property is present.***
+
 The valid actions include the following:
 - boostup : Sets the players boost to go up
 - boostslow : Sets the players boost to slowly descend
@@ -125,3 +135,57 @@ Example:
 	"4000": "end"
 }
 ```
+
+#### parallaxOffset
+
+The parallaxOffset overrides allows you to shift the parallax background vertically. You may have to play around with this number and see it's effects in game. (Check out [modifying properties at runtime](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Making-a-Map/#useful-tips))
+
+The offset is a positive number to shift up, and a negative number to shift down.
+
+Example:
+```json
+"parallaxOffset": 100
+```
+
+#### yLimit
+
+The yLimit override allows you to change the max y level the player can go to. This effect may look weird since the map wraps vertically, so I advise against changing it.
+
+This offset has two properties, hard and soft. The hard limit fully restricts the players movement by teleporting them back if they go above it. The soft limit pushes the player back down if they pass it as well as preventing them from using their jetpack.
+
+These values are in player units, which are more precise than pixels. Check out how to [find player y](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Making-a-Map/#finding-player-y).
+
+Example:
+```json
+"yLimit": {
+	"hard": 550,
+	"soft": 600,
+}
+```
+
+
+#### fog
+
+The fog override allows you to change the fog effect when the player is underground. This override has 4 parameters: startY, endY, max, and min. The startY determines where the linear transition will start, and the endY determines where the transition will end. ([Finding player y](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Making-a-Map/#finding-player-y))
+
+The max and min values determine the max and min light size. (The default is max of 700 and min of 200)
+
+If the player is above the startY, their light will be at max. If the player is below the endY, their light will be at min. If the player is inbetween these values, the light size will linearly transition between the max and min as the player goes deeper.
+
+Example:
+```json
+"fog": {
+	"startY": 2400,
+	"endY": 4200,
+	"max": 1200,
+	"min": 200,
+}
+```
+
+## Map Making Tips and Tricks
+
+### Finding player Y
+
+Manual Method: Fly around then run `gameInstance.state.store.player.y` in the console.
+
+Math Method (Using only the map image): Find the pixel y in your map image, then calculate: `([pixel y]) * 4) - 30` (Note this formula gives the y of the player if they are **standing** on this pixel)
