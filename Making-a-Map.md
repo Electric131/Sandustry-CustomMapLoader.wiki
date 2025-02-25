@@ -25,7 +25,7 @@ This is the main image the game uses. It determines what the world will look lik
 
 This image can be scaled to any size, however it **must** remain a square. The custom map will fail to load if it is not a square. The official custom map size limit is 3x the width and height of the base map (3840x3840). Although the game will *technically* allow you to go past this limit, it may not load for some people and can result in not being able to see above ground. If your map exceeds this 3x size limit, users will be notified and warned of this potential instability before loading a save with the map.
 
-* Colors list coming soon *
+You can find the list of usable tiles and their colors [here](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Making-a-Map/_edit#colors).
 
 Along with the basic terrain, you also need to place a single red (0xff0000) pixel for the starting collector box. ***It is very important this pixel is aligned to the tile grid otherwise it will not work, the easiest way to check this is to make sure the pixel x and y are multiples of 4.***
 
@@ -179,6 +179,56 @@ Example:
 	"endY": 4200,
 	"max": 1200,
 	"min": 200,
+}
+```
+
+#### colors
+
+The colors override allows you to change the RGB value of any tile. Most particles cannot be spawned yet, due to a limitation not allowing them to be hidden if covered by the fog.
+
+Each value in the colors override is optional, and any specified tiles will override their default color.
+
+Some general tips:
+- Tiles with "Fog" are hidden until revealed, and generally need to be placed next to a basic `Fog` tile to be revealed.
+- Tiles with "Cave" have the basic dirt / SandSoil background - most other tiles have no background (minor exceptions, see table below)
+
+You can refer to the table below for more information about each tile, its color, and extra information if applicable.
+
+*Note I did take some creative liberties since some of the tiles are repeated with different colors, so I named some based on their condition*
+
+| Name | Default Color | Extra Info |
+| --- | --- | --- |
+| Empty | (255, 255, 255) / 0xffffff | N/A |
+| Bedrock | (170, 170, 170) / 0xaaaaaa | N/A |
+| SurfaceWater | (102, 0, 255) / 0x6600ff | Spawns water that is always visible |
+| Ice | (102, 204, 255) / 0x66ccff | N/A |
+| RevealedFog | (153, 0, 0) / 0x66ccff | Like a mix between Fog and Empty, has dirt background but is the same as Empty |
+| CaveSandsoil | (0, 0, 0) / 0x000000 | The SandSoil you know and love, has the classic dirt background |
+| Grass | (0, 255, 0) / 0x00ff00 | N/A |
+| Moss | (0, 224, 0) / 0x00e000 | N/A |
+| Divider | (0, 102, 0) / 0x006600 | Those strange walls in the artifact rooms that burn |
+| SporeSoil | (255, 255, 0) / 0xffff00 | Soil that drops spores.. what else do you want from me? |
+| FreezingIce | (204, 255, 255) / 0xccffff | Freezing ice but bedrock background |
+| CaveFreezingIce | (204, 255, 255) / 0xccffff | Regular freezing ice with the dirt background |
+| Fog | (153, 51, 0) / 0x993300 | Reveals neighboring fog particles when broken - includes other particles with 'fog' in their name |
+| JetpackFog | (255, 0, 153) / 0xff0099 | Just a fancy background used to show jetpack is disabled |
+| JetpackFogWater | (102, 102, 255) / 0xff0099 | Same as JetpackFog, just also spawns FogWater |
+| BedrockFog | (102, 102, 102) / 0x666666 | Not the best name, but it's just Fog with a dark background |
+| FogWater | (153, 102, 255) / 0x9966ff | Spawns water only when revealed |
+| FogLava | (255, 102, 0) / 0xff6600 | Spawns lava only when revealed |
+| Fluxite | (175, 0, 224) / 0xaf00e0 | N/A |
+| RedsandSoil | (255, 85, 0) / 0xff5500 | N/A |
+| Crackstone | (205, 139, 139) / 0xcd8b8b | N/A |
+| DarkFog | (51, 51, 51) / 0x333333 | Also poorly named, it's BedrockFog .. but lighter ;) |
+| SandSoil | (0, 0, 255) / 0x0000ff | SandSoil but no dirt background.. why Lantto |
+| Scoria | (38, 0, 0) / 0x260000 | N/A |
+| GoldSoil | (127, 127, 0) / 0x7f7f00 | N/A |
+
+Example:
+```json
+"colors": {
+	"Grass": "0, 110, 0",
+	"Moss": "0, 0, 0"
 }
 ```
 
