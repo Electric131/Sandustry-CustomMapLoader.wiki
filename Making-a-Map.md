@@ -1,6 +1,6 @@
 # Making a Map
 
-This guide covers what you'll need to know in order to make a map, up to date as of v2.0.0.
+This guide covers what you'll need to know in order to make a map, up to date as of v2.1.0.
 
 ## What is a map?
 
@@ -194,7 +194,7 @@ Some general tips:
 
 You can refer to the table below for more information about each tile, its color, and extra information if applicable.
 
-*Note I did take some creative liberties since some of the tiles are repeated with different colors, so I named some based on their condition*
+*Note: I did take some creative liberties since some of the tiles are repeated with different colors, so I named some based on their condition*
 
 | Name | Default Color | Extra Info |
 | --- | --- | --- |
