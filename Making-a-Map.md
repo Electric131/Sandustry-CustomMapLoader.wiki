@@ -209,7 +209,7 @@ You can refer to the table below for more information about each tile, its color
 | Divider | (0, 102, 0) / 0x006600 | Those strange walls in the artifact rooms that burn |
 | SporeSoil | (255, 255, 0) / 0xffff00 | Soil that drops spores.. what else do you want from me? |
 | FreezingIce | (204, 255, 255) / 0xccffff | Freezing ice but bedrock background |
-| CaveFreezingIce | (204, 255, 255) / 0xccffff | Regular freezing ice with the dirt background |
+| CaveFreezingIce | (153, 255, 255) / 0x99ffff | Regular freezing ice with the dirt background |
 | Fog | (153, 51, 0) / 0x993300 | Reveals neighboring fog particles when broken - includes other particles with 'fog' in their name |
 | JetpackFog | (255, 0, 153) / 0xff0099 | Just a fancy background used to show jetpack is disabled |
 | JetpackFogWater | (102, 102, 255) / 0xff0099 | Same as JetpackFog, just also spawns FogWater |
