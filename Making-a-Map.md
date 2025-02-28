@@ -202,7 +202,7 @@ You can refer to the table below for more information about each tile, its color
 | Bedrock | (170, 170, 170) / 0xaaaaaa | N/A |
 | SurfaceWater | (102, 0, 255) / 0x6600ff | Spawns water that is always visible |
 | Ice | (102, 204, 255) / 0x66ccff | N/A |
-| RevealedFog | (153, 0, 0) / 0x66ccff | Like a mix between Fog and Empty, has dirt background but is the same as Empty |
+| RevealedFog | (153, 0, 0) / 0x990000 | Like a mix between Fog and Empty, has dirt background but is the same as Empty |
 | CaveSandsoil | (0, 0, 0) / 0x000000 | The SandSoil you know and love, has the classic dirt background |
 | Grass | (0, 255, 0) / 0x00ff00 | N/A |
 | Moss | (0, 224, 0) / 0x00e000 | N/A |
