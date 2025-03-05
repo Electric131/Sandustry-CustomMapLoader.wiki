@@ -212,7 +212,7 @@ You can refer to the table below for more information about each tile, its color
 | CaveFreezingIce | (153, 255, 255) / 0x99ffff | Regular freezing ice with the dirt background |
 | Fog | (153, 51, 0) / 0x993300 | Reveals neighboring fog particles when broken - includes other particles with 'fog' in their name |
 | JetpackFog | (255, 0, 153) / 0xff0099 | Just a fancy background used to show jetpack is disabled |
-| JetpackFogWater | (102, 102, 255) / 0xff0099 | Same as JetpackFog, just also spawns FogWater |
+| JetpackFogWater | (102, 102, 255) / 0x6666ff | Same as JetpackFog, just also spawns FogWater |
 | BedrockFog | (102, 102, 102) / 0x666666 | Not the best name, but it's just Fog with a dark background |
 | FogWater | (153, 102, 255) / 0x9966ff | Spawns water only when revealed |
 | FogLava | (255, 102, 0) / 0xff6600 | Spawns lava only when revealed |
