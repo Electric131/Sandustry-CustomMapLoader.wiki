@@ -1,4 +1,4 @@
-This page is up to date as of v3.0.3
+This page is up to date as of v3.0.4
 
 # Map PNGs/Images
 
