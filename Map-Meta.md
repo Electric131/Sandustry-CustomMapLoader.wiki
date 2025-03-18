@@ -1,4 +1,4 @@
-This page is up to date as of v3.0.4
+This page is up to date as of v3.1.0
 
 # Map Meta
 
@@ -76,6 +76,28 @@ _Note the colors property has been removed, as it is too long to fit here. Check
 **Useful Tip:** The metadata can be modified in realtime while loaded in a save! Simply look in the `globalThis.CML.mapData.meta` through the console in game.
 
 ## Properties
+
+### maploaderVersion
+
+The `maploaderVersion` override is a special one that allows you to specify which version on the maploader your map is made for / relies on.
+
+The property should be the version tag minus the `v` at the start. (e.g. "v3.1.0" -> "3.1.0")
+
+The maploader will not allow this map to be loaded if:
+
+-   the `Major` version is changed (ie. incompatable changes are made)
+-   the target `Minor` or `Patch` version is higher than the currently active maploader version.
+
+_Note this property is technically a default meta value, but the default is whatever version is run_
+
+Example:
+
+```json
+"spawn": {
+	"x": 488,
+	"y": 300
+}
+```
 
 ### spawn
 
