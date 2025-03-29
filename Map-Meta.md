@@ -93,10 +93,7 @@ _Note this property is technically a default meta value, but the default is what
 Example:
 
 ```json
-"spawn": {
-	"x": 488,
-	"y": 300
-}
+"maploaderVersion": "v3.1.0"
 ```
 
 ### spawn
