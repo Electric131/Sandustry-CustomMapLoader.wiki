@@ -1,11 +1,12 @@
-This page is up to date as of v3.1.0
+This page is up to date as of v4.1.3
 
 # Map Meta
 
 Each map can have an optional `meta.json` file that contains important metadata for the map. This file tells the map loader what properties you want to edit for your map such as where the player spawns or what colors each element is.
 
 Every map has a default meta file and specifying your own will simply override the corresponding defaults if specified.
-E.x. if the default values are:
+
+Ex. if the default values are: \
 _Note these are not the actual defaults, only an example of how overriding works_
 
 ```json
@@ -71,7 +72,7 @@ The current default meta for custom maps is:
 }
 ```
 
-_Note the colors property has been removed, as it is too long to fit here. Check the [map colors page](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Map-Colors) for the list of the default colors_
+**Note the colors property has been moved, as it is too long to fit here. Check the [map colors page](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Map-Colors) for the list of the default colors and how to change them or add new ones**
 
 **Useful Tip:** The metadata can be modified in realtime while loaded in a save! Simply look in the `globalThis.CML.mapData.meta` through the console in game.
 

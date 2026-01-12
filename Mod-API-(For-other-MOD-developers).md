@@ -1,8 +1,10 @@
-This page is up to date as of v3.0.4
+This page is up to date as of v4.1.3
 
 # Mod API
 
 **_Note: This page is for people intending to create a mod that uses data from the custom map loader_**
+
+If you're looking for scripting your own map, check out [map scripting](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Map-Scripting).
 
 This mod exposes all of it's information through the globalThis property `CML`. Map data can be found under `CML.mapData` and contains all information for the currently loaded map.
 
@@ -16,58 +18,36 @@ This data includes the following:
 
 ### valid
 
-A simple true/false to show if this map had an error or not
+A simple true/false to show if this map had an error while loading or not.
 
 ### error
 
 Only present if `valid` is false, and specifies what went wrong when loading the map.
 
-### meta
-
-This object contains all of the [metadata](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Map-Meta) for the loaded map. This can be edited in realtime through the console to visualize changes.
-
-### folder
-
-The full filepath of this map.
-
-### folderRelative
-
-The filepath of the map relative to the modloader
-
-### hash
-
-A unique hash generated from the contents of a maps files. Any changes to a map will change its hash.
-
-### images
-
-An object containing the width and height of the images present in the map. (Although they should all be the same number)
-
 ### name
 
-The name of the map.. Note this is the name of the _folder_ and can be renamed by the user
+The name of the map.. Note this is the name as defined in the `modinfo.json` and the map author can change it at any time.
 
-### rawScale
+### id
 
-Simply the ratio of this map's width to the default map.
+The id of the map.. Note this is the `modID` as defined in the `modinfo.json` file and will not change once the map is uploaded.
 
-### scale
+### version
 
-`rawScale` just rounded down to the tenths place. (Mainly if you want to show the user the map scale)
+The loaded version of the map, following semantic versioning (defined by the modinfo file)
 
-### script
+### author
 
-An object containing the raw script as well as any extracted exports.
+The author of the map (mod), as defined in the `modinfo.json`. Note there are no restrictions regarding syntax or what characters are allowed
 
 ### width
 
-The calculated width of the map.
+The width of the map images (The game requires square images, so will end up being the same as height)
 
-## Script API
+### height
 
-The details of the `CML.scriptAPI` object can be found [here](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Map-Scripts).
+The height of the map images (The game requires square images, so will end up being the same as width)
 
-## Internal API
+### meta
 
-The `CML.internals` object contains all kinds of internal information if you really need to get access to exposed data.
-
-I highly recommend avoiding using the internals if you can get the same information through `mapData` or the `scriptAPI`
+This object contains all of the [metadata](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Map-Meta) for the loaded map. This can be edited in realtime through the console to visualize changes.

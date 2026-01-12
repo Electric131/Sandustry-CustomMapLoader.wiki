@@ -1,21 +1,42 @@
-This page is up to date as of v3.1.0
+This page is up to date as of v4.1.3
 
 # Map Colors
 
 The colors property allows you to change what pixel a given color represents.
-_Note that most particles (e.x. gold, steam, etc.) cannot be spawned yet, due to a limitation not allowing them to be hidden if covered by the fog. If you want this behavior, check out [scripts](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Map-Scripts)._
 
-Each value in the colors override is optional, and any specified tiles will override their default color.
+Each value in the colors override is optional, and any specified tiles will override their default color. (similar to how the meta as a whole works)
 
-The colors property has several fields for the different images colors can appear in. (Planned feature, currently only `elements` field)
+The colors property has several fields for the different images colors can appear in. The only 2 so far are `elements` and `pixels`.
 
 ## Elements
 
-The elements property modifies the colors used in [map_blueprint_playtest.png](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Map-PNGs#map_blueprint_playtest.png).
+The elements property modifies the colors used for solid cells in [map_blueprint_playtest.png](https://github.com/Electric131/Sandustry-CustomMapLoader/wiki/Map-PNGs#map_blueprint_playtest.png).
+
+**Important Note**: You are not confined to just using the base game combinations of foreground/background! You can redefine the default combinations easily, but you can just as easily define new colors and specify what foreground/background to use! (Foreground is the physical element, background is the pattern behind it - refer to the chart below)
+
+_Note that technically certain colors, such as Empty, Bedrock, SurfaceWater, Ice, and RevealedFog, are replaced in such a way that the original color will still work unless another element uses that color instead_
+
+Example of redefining + adding new combination:
+
+```json
+{
+	"colors": {
+		"elements": {
+			"Bedrock": "100, 100, 100",
+			"38, 0, 0": {
+				"bg": "SandSoil",
+				"fg": "Obsidian"
+			}
+		}
+	}
+}
+```
 
 Some general tips:
 
 -   Elements with the "Fog" foreground are only revealed when a pixel next to them is destroyed (whether by the player or not)
+
+### Default Color Chart
 
 _Note: I did take some creative liberties since some of the tiles are repeated with different colors, so I named some based on how they're used and their background/foreground_
 
@@ -44,5 +65,23 @@ _Note: I did take some creative liberties since some of the tiles are repeated w
 | Crackstone       | (205, 139, 139) / 0xcd8b8b | Crackstone  | SandSoil                   | N/A                                            |
 | AlternateFog     | (51, 51, 51) / 0x333333    | Fog         | (166, 166, 166) / 0xa6a6a6 | N/A                                            |
 | RevealedFogWater | (0, 0, 255) / 0x0000ff     | Water       | SandSoil                   | I think it's just surface water...             |
-| Scoria           | (38, 0, 0) / 0x260000      | Scoria      | SandSoil                   | N/A                                            |
-| GoldSoil         | (127, 127, 0) / 0x7f7f00   | GoldSoil    | SandSoil                   | Drops gold; Element spawned by flowers         |
+
+## Particles
+
+Particles are very similar to elements, but are the cells that can actually move around, such as Sand, Petalium (internal name for Amethelis), or Slag.
+
+This system uses whatever elements the game is aware of, so even modded elements will work.
+
+Note that these particles will always be visible, so there is no way to hide them underground without using script triggers.
+
+None of these exist by default, so you'll have to define them yourself as shown below:
+
+```json
+{
+	"colors": {
+		"particles": {
+			"100, 100, 100": "Gold"
+		}
+	}
+}
+```
