@@ -14,7 +14,7 @@ To start, you'll want to either use another mod from the Fluxloader, or use the 
 
 Once you've created a mod for you map, you'll want to find the `modinfo.json` file and be sure to add the `map` tag, as well as the CML version dependency. Hint: You'll likely want to use `^x.x.x` with whatever CML version you used when creating the map! You'll need to update your map if the CML ever has a major version change (breaking changes!), even if your mod isn't affected by it.
 
-If you need help setting up the basic mod structure, check the template [here](https://github.com/Electric131/Sandustry-CustomMapLoader/releases/latest/download/template.zip) or ask in the modding chat on the discord.
+If you need help setting up the basic mod structure, you can look at other mods or ask in the modding chat on the discord.
 
 Once you have a basic mod template, you can check out the following pages for information on creating your map:
 
