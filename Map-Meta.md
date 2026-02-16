@@ -1,4 +1,4 @@
-This page is up to date as of v4.1.3
+This page is up to date as of v4.1.4
 
 # Map Meta
 
@@ -78,25 +78,6 @@ The current default meta for custom maps is:
 
 ## Properties
 
-### maploaderVersion
-
-The `maploaderVersion` override is a special one that allows you to specify which version on the maploader your map is made for / relies on.
-
-The property should be the version tag minus the `v` at the start. (e.g. "v3.1.0" -> "3.1.0")
-
-The maploader will not allow this map to be loaded if:
-
--   the `Major` version is changed (ie. incompatable changes are made)
--   the target `Minor` or `Patch` version is higher than the currently active maploader version.
-
-_Note this property is technically a default meta value, but the default is whatever version is run_
-
-Example:
-
-```json
-"maploaderVersion": "v3.1.0"
-```
-
 ### spawn
 
 The spawn override has two properties, x and y. This modifies where the player is spawned at the beginning of the intro sequence.
@@ -133,10 +114,10 @@ The introSequence has a max time of 8 seconds, after which the sequence will aut
 
 The valid actions include the following:
 
--   boostup : Sets the players boost to go up
--   boostslow : Sets the players boost to slowly descend
--   endboost : Disables the players boost
--   end : Ends the intro sequence and proceeds to the tutorial
+- boostup : Sets the players boost to go up
+- boostslow : Sets the players boost to slowly descend
+- endboost : Disables the players boost
+- end : Ends the intro sequence and proceeds to the tutorial
 
 Example:
 
